@@ -171,7 +171,7 @@ const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/js
 const API={
 data:async()=>{if(CLOUD){const d=await gs("api_data");return d&&!d.error?{status:200,data:d}:{status:0,error:d&&d.error}}
 const r=await fetch("/daten?pin="+encodeURIComponent(pin)).catch(()=>null);return r&&r.ok?{status:200,data:await r.json().catch(()=>null)}:{status:r&&r.status===403?403:0}},
-scan:()=>CLOUD?gs("api_scan").then(d=>d&&!d.error?{errors:d.scanErrors||[]}:null):fetch("/einladungen?pin="+encodeURIComponent(pin)).then(x=>x.ok?x.json():null).catch(()=>null),
+scan:()=>CLOUD?gs("api_scan").then(d=>d&&!d.error?{errors:d.scanErrors||[]}:{error:d&&d.error||"?"}):fetch("/einladungen?pin="+encodeURIComponent(pin)).then(x=>x.ok?x.json():null).catch(()=>null),
 buy:item=>CLOUD?gs("api_buy",item).then(x=>x===true?200:0):post("/eingang",item),
 photo:(name,img)=>CLOUD?gs("api_photo",name,img).then(x=>x===true?200:0):post("/foto",{artikel:name,data:img})};
 /* ohne Verbindung beim Start: Karte mit ↻ statt leerer Seite (Home-Bildschirm-App hat keine Browserleiste) */
@@ -192,7 +192,8 @@ ${p.track?`<small>${esc((p.carrier||"").toUpperCase())} ${esc(p.track)}</small>`
 function invRow(g){const d=g.since?days(g.since):null;return `<div class="row"><div class="pic">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy" onerror="this.outerHTML=ic('box')">`:ic("box")}</div>
 <div><b>${esc(g.name)}</b><small>${g.n} Stück · Ø ${money(g.ek/g.n)}${d!=null?` · liegt ${-d} Tage`:""}${g.photos?` · ${ic("cam")} ${g.photos}`:""}</small></div>
 <button class="btn g" data-photo="${esc(g.name)}" aria-label="In-hand-Foto">${ic("cam")}</button></div>`}
-/* Einladungen wie am PC (Wunsch des Nutzers 20.11.2026): je Produkt eine Kachel mit Bild, Stunden und Anzahl; Tippen zeigt die Adressen */
+/* Einladungen wie am PC (Wunsch des Nutzers 20.11.2026): je Produkt eine Kachel mit Bild, Stunden und Anzahl; Tippen zeigt die Adressen;
+   „Bei Amazon öffnen“ mit dem Link aus der Mail (Shop und Verkäufer ?m=, wie am PC) */
 /* schon bei Amazon bestellt? (wie am PC, Nutzer 23.11.2026): Wagen mit Haken grün, leerer Wagen gedämpft */
 const ordIc=y=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:6px;${y.ord?"color:#4ade80":"opacity:.45"}" aria-label="${y.ord?"Hat schon bei Amazon bestellt":"Noch keine Amazon-Bestellung"}"><title>${y.ord?"Hat schon bei Amazon bestellt":"Noch keine Amazon-Bestellung"}</title><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>${y.ord?'<path d="M10 10.5l2 2 3.5-3.5"/>':""}</svg>`;
 const hLeft=x=>Math.max(0,Math.floor((x.until-Date.now()/1e3)/3600));
@@ -257,7 +258,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PF)pfLoad
 $("nav").onclick=e=>{const b=e.target.closest("[data-n]");if(b)show(b.dataset.n)};$("addSeg").onclick=e=>{const b=e.target.closest("[data-a]");if(b)addMode(b.dataset.a)};
 document.addEventListener("click",e=>{const ig=e.target.closest("[data-invg]");if(ig){const l=invGroups().find(g=>(g[0].asin||g[0].title)===ig.dataset.invg)||[],x=l[0]||{};
 $("invT").textContent=x.title||"";$("invM").textContent=`${l.length} Einladung${l.length===1?"":"en"}${x.price?" · "+money(x.price):""}`;
-$("invL").innerHTML=(x.asin?`<a class="btn big" style="margin:0 0 6px;text-align:center" href="https://www.${esc(/^amazon\.[a-z.]+$/.test(x.shop||"")?x.shop:"amazon.de")}/dp/${esc(x.asin)}" target="_blank" rel="noopener">Bei Amazon öffnen ${ic("ext")}</a>`:"")
+$("invL").innerHTML=(x.asin?`<a class="btn big" style="margin:0 0 6px;text-align:center" href="${esc(/^https:\/\/www\.amazon\.[a-z.]+\//.test(x.link||"")?x.link:`https://www.${/^amazon\.[a-z.]+$/.test(x.shop||"")?x.shop:"amazon.de"}/dp/${x.asin}`)}" target="_blank" rel="noopener">Bei Amazon öffnen ${ic("ext")}</a>`:"")
 +l.map(y=>`<div class="row nopic"><div><b style="font-size:14px">${esc(y.to)}${ordIc(y)}</b><small>noch ${hLeft(y)} h</small></div><div class="acts"><button class="btn g" data-copy="${esc(y.to)}" aria-label="Adresse kopieren">${ic("copy")}</button></div></div>`).join("");
 $("invView").hidden=false;return}});
 $("invBack").onclick=()=>{$("invView").hidden=true};
@@ -267,7 +268,7 @@ $("invQ").addEventListener("input",renderInv);
 $("scan").onclick=async()=>{const b=$("scan"),m=$("scanMsg");b.disabled=true;b.textContent="Suche in Gmail …";m.hidden=true;
 const r=await API.scan();
 b.disabled=false;b.innerHTML=ic("search")+" Gmail nach Einladungen durchsuchen";await load();
-m.hidden=false;m.textContent=r?(r.errors&&r.errors.length?"Fehler: "+r.errors.join(", ")+" · ":"")+"✓ "+data.invites.length+" aktive Einladung"+(data.invites.length===1?"":"en"):OFF};$("reload").onclick=()=>{$("reload").classList.add("spin");load().then(ok=>ok&&toast("Aktuell")).finally(()=>$("reload").classList.remove("spin"))};
+m.hidden=false;m.textContent=r&&!r.error?(r.errors&&r.errors.length?"Fehler: "+r.errors.join(", ")+" · ":"")+"✓ "+data.invites.length+" aktive Einladung"+(data.invites.length===1?"":"en"):OFF+(r&&r.error?" ("+r.error+")":"")};   /* Fehler des Skripts (z. B. Googles Zeitgrenze) zeigen */$("reload").onclick=()=>{$("reload").classList.add("spin");load().then(ok=>ok&&toast("Aktuell")).finally(()=>$("reload").classList.remove("spin"))};
 /* Ziehen zum Aktualisieren (Design 04.12.2026): ganz oben nach unten ziehen holt den neuen Stand */
 (()=>{let y0=null,dy=0;const p=$("ptr"),reset=()=>{p.classList.remove("show","go");p.style.transform=""};
 addEventListener("touchstart",e=>{y0=scrollY<=0&&!$("app").hidden&&$("pfView").hidden&&$("invView").hidden?e.touches[0].clientY:null;dy=0},{passive:true});
