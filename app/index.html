@@ -84,11 +84,8 @@ text-decoration:none;white-space:nowrap;transition:background-color .12s var(--e
 .invc .m{color:var(--muted);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bdg{position:absolute;top:12px;padding:0 8px;clip-path:var(--sks);font:700 14px/21px var(--font-d);background:var(--chip);color:var(--onchip)}
 .bdg.l{left:12px}.bdg.r{right:12px}.bdg.soon{background:var(--warn);color:#111}
-.pfseg{display:flex;gap:4px;margin:0 0 10px}.pfseg button{position:relative;border:0;background:var(--cell);color:var(--muted);font-size:14px;font-weight:600;min-height:44px;padding:0 20px;clip-path:var(--sk)}
-.pfseg button.on{color:var(--onchip);background:var(--chip) linear-gradient(110deg,transparent 0 58%,rgba(0,0,0,.07) 58% 78%,transparent 78%)}
-.row.unread b{font-weight:700}.row.unread{background:var(--card);box-shadow:inset 3px 0 0 var(--a1)}.row.read b{font-weight:450;color:var(--muted)}
 .pfv{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top);overscroll-behavior:contain}
-.pfh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.pfh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
 .pfh b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.pfh small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfv iframe{width:100%;height:100%;border:0;background:#fff}.search{width:100%;margin:0 0 10px}
 /* Felder als Zellen: Beschriftung klein oben, Wert fett darunter, Ecke unten rechts schräg */
@@ -111,6 +108,39 @@ box-shadow:inset 5px 0 0 var(--a1),0 14px 30px -10px rgba(0,0,0,.9)}
 .gate{max-width:360px;margin:16vh auto 0;padding:0 16px;text-align:center}.gate h1{font:italic 700 40px/1.1 var(--font-d);letter-spacing:-.01em;margin:0 0 10px}
 .gate h1 b{font-weight:700}.gate label{text-align:left}
 #gpin{text-align:center;font:700 26px var(--font-d);letter-spacing:.35em}
+/* Postfach wie ein richtiges Postfach (Wunsch des Nutzers 07.12.2026): Leiste mit Menü und Suche statt Kopf, Zeilen über die
+   ganze Breite mit Kürzel-Kachel, gedrückt halten wählt aus (Leiste mit Aktionen), Wischen nach links in den Müll, nach
+   rechts gelesen/ungelesen, Ordner im Menü links, Verschieben als Blatt von unten, Zurück-Taste schließt Ebene für Ebene */
+body.pfmode header{display:none}
+.pfbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:2px;margin:-8px -16px 0;padding:calc(6px + env(safe-area-inset-top)) 10px 6px 4px;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.pfbar .search{flex:1;min-width:0;margin:0;min-height:44px}.pfbar b{flex:1;font:italic 700 22px/1 var(--font-d);padding-left:6px}
+.pftitle{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px;min-width:0}.pftitle b{font:italic 700 19px/1.1 var(--font-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pftitle b::before{content:"";display:inline-block;width:4px;height:.8em;margin:0 9px 0 2px;vertical-align:-.02em;background:var(--a1);transform:skewX(-20deg)}.pftitle small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.mlist{display:grid;gap:2px;margin:0 -16px}
+.mrow{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;background:var(--card3)}
+.mbg .ii{width:24px;height:24px;opacity:0;transition:transform .15s var(--ease)}.mrow.sl .mbg{background:var(--a3)}.mrow.sl .mbg .r .ii,.mrow.sr .mbg .l .ii{opacity:1}
+.mrow.sr .mbg{background:#203247}.mrow.arm.sl .mbg{background:var(--a2)}.mrow.arm.sr .mbg{background:#2c5580}.mrow.arm .mbg .ii{transform:scale(1.25)}
+.mfg{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;min-height:74px;padding:9px 14px 9px 12px;background:#0f0e12;transition:transform .22s var(--ease),background-color .12s}
+.mrow.drag .mfg{transition:none}.mrow.unread .mfg{background:#17151a;box-shadow:inset 3px 0 0 var(--a1)}.mrow.on .mfg{background:color-mix(in srgb,var(--a1) 20%,#0f0e12)}
+.mrow:active .mfg{background-color:#1d1b21}
+.av{width:42px;height:42px;display:grid;place-items:center;font:italic 700 18px/1 var(--font-d);color:#fff;clip-path:var(--sk)}.av .ii{width:22px;height:22px}
+.mrow.on .av{background:var(--chip)!important;color:var(--onchip)}
+.mt{min-width:0}.mt .f{display:flex;gap:8px;align-items:baseline}.mt .f b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:500}
+.mt time{flex:none;color:var(--muted);font-size:12px}.mt .s,.mt .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt .s{font-size:14px;color:var(--muted);margin-top:1px}.mt .t{font-size:12px;color:var(--faint);margin-top:1px}
+.mrow.unread .mt .f b{font-weight:700}.mrow.unread .mt .s{color:var(--text);font-weight:600}.mrow.unread .mt time{color:var(--acc);font-weight:700}
+.scrim{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}.scrim.show{opacity:1;pointer-events:auto}
+.drawer,.sheet{position:fixed;z-index:11;background:var(--card);overflow:auto;overscroll-behavior:contain;transition:transform .22s var(--ease)}
+.drawer{top:0;bottom:0;left:0;width:min(84vw,320px);padding:calc(16px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));transform:translateX(-102%)}
+.sheet{left:0;right:0;bottom:0;max-height:72vh;padding:12px 0 calc(12px + env(safe-area-inset-bottom));transform:translateY(102%)}.drawer.show,.sheet.show{transform:none}
+.drawer h3,.sheet h3{font:italic 700 21px/1 var(--font-d);margin:4px 20px 14px}
+.fl button{display:flex;align-items:center;gap:16px;width:calc(100% - 14px);min-height:50px;border:0;background:none;color:var(--text);font-size:15px;padding:0 20px;text-align:left;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.fl button:active{background:var(--band2)}.fl button.on{background:var(--chip);color:var(--onchip);font-weight:700}.fl button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl button small{font-weight:700;font-size:13px}
+.fl hr{border:0;border-top:1px solid var(--line);margin:8px 20px}
+.toast.act{display:flex;align-items:center;gap:16px;padding-right:6px}.toast.act button{border:0;background:none;color:var(--a2);font:700 14px var(--font);min-height:40px;padding:0 12px}
+.pfh2{padding:calc(4px + env(safe-area-inset-top)) 12px 10px 4px;border-bottom:1px solid var(--line)}.pfh2 .pfvb{display:flex;align-items:center}.pfh2 .sp{flex:1}
+.pfh2 b{display:block;font:italic 700 20px/1.2 var(--font-d);margin:4px 0 4px 12px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pfh2 small{display:block;color:var(--muted);font-size:12.5px;margin-left:12px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 </style></head><body>
@@ -122,8 +152,10 @@ box-shadow:inset 5px 0 0 var(--a1),0 14px 30px -10px rgba(0,0,0,.9)}
 <div id="ptr" aria-hidden="true"><svg class="ii" viewBox="0 0 24 24" width="20" height="20"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div>
 <header><b>Baki AIO</b><small id="stand"></small><span class="sp"></span><button class="ib" id="reload" title="Neu laden" aria-label="Neu laden"><svg class="ii" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></header>
 <main>
-<section data-v="home"><div class="kpis" id="kpis"></div><div id="homeInv"></div><h2>Nächste Releases</h2><div class="list" id="homeRel"></div><h2>Pakete unterwegs</h2><div class="list" id="homePc"></div></section>
-<section data-v="pf" hidden><input class="search" id="pfQ" type="search" placeholder="Suchen …"><div class="pfseg" id="pfSeg"><button data-c="" class="on">Posteingang</button><button data-c="spam">Spam</button></div><div class="list" id="pfList"></div></section>
+<section data-v="home" hidden><div class="kpis" id="kpis"></div><div id="homeInv"></div><h2>Nächste Releases</h2><div class="list" id="homeRel"></div><h2>Pakete unterwegs</h2><div class="list" id="homePc"></div></section>
+<section data-v="pf"><div class="pfbar" id="pfBar"><button class="ib" id="pfMenu" aria-label="Ordner"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input class="search" id="pfQ" type="search" placeholder="In E-Mails suchen" autocomplete="off" enterkeyhint="search"></div>
+<div class="pfbar" id="pfSelBar" hidden><button class="ib" id="pfSelX" aria-label="Auswahl beenden"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="pfSelN"></b><button class="ib" id="pfSelAll" aria-label="Alle auswählen"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg></button><button class="ib" id="pfSelSeen" aria-label="Gelesen/ungelesen"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="ib" id="pfSelMove" aria-label="Verschieben"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ib" id="pfSelDel" aria-label="Löschen"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button></div>
+<div class="pftitle"><b id="pfTitle">Posteingang</b><small id="pfSub"></small></div><div class="mlist" id="pfList"></div></section>
 <section data-v="rel" hidden><div class="list" id="relList"></div></section>
 <section data-v="pc" hidden><div class="list" id="pcList"></div></section>
 <section data-v="mail" hidden><button class="btn big" id="scan" style="margin:6px 0 14px"><svg class="ii" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Gmail nach Einladungen durchsuchen</button><div id="scanMsg" class="empty" hidden></div><div class="list" id="mailList"></div></section>
@@ -139,8 +171,9 @@ box-shadow:inset 5px 0 0 var(--a1),0 14px 30px -10px rgba(0,0,0,.9)}
 </section>
 </main>
 <div class="pfv" id="invView" hidden style="grid-template-rows:auto 1fr"><div class="pfh"><button class="btn g" id="invBack" aria-label="Zurück"><svg class="ii" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="invT"></b><small id="invM"></small></div></div><div id="invL" class="list" style="padding:12px 16px;overflow:auto;align-content:start"></div></div>
-<div class="pfv" id="pfView" hidden><div class="pfh"><button class="btn g" id="pfBack" aria-label="Zurück"><svg class="ii" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="pfS"></b><small id="pfM"></small></div></div><iframe id="pfF" title="Mail" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
-<nav id="nav"><button data-n="home" class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Start</button><button data-n="pf" id="navPf"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg>Postfach</button><button data-n="rel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Releases</button><button data-n="pc"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Pakete</button><button data-n="mail"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Einladungen</button><button data-n="inv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 21H18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1M11 4h-1a2 2 0 0 0-2 2v5.5"/><rect x="11" y="2.5" width="6" height="3" rx="1"/><path d="M11.2 9.2l1.2 1.2 2.4-2.4M16 9h1.5M13 14.2l1.2 1.2 2.4-2.4"/><path d="M3 13.5l3.5-1.5 3.5 1.5v5.5L6.5 20.5 3 19z"/><path d="M3 13.5l3.5 1.5 3.5-1.5M6.5 15v5.5"/></svg>Inventar</button><button data-n="add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Erfassen</button></nav>
+<div class="pfv" id="pfView" hidden><div class="pfh2"><div class="pfvb"><button class="ib" id="pfBack" aria-label="Zurück"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><button class="ib" id="pfVMove" aria-label="Verschieben"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ib" id="pfVUnread" aria-label="Als ungelesen markieren"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="ib" id="pfVDel" aria-label="Löschen"><svg class="ii" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button></div><b id="pfS"></b><small id="pfM"></small></div><iframe id="pfF" title="Mail" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+<div class="scrim" id="scrim"></div><aside class="drawer fl" id="drawer" aria-label="Ordner"><h3>Postfach</h3><div id="drawerL"></div></aside><div class="sheet fl" id="sheet" role="dialog" aria-label="Verschieben nach"><h3>Verschieben nach</h3><div id="sheetL"></div></div>
+<nav id="nav"><button data-n="pf" id="navPf" class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg>Postfach</button><button data-n="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Start</button><button data-n="rel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Releases</button><button data-n="pc"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Pakete</button><button data-n="mail"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Einladungen</button><button data-n="inv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 21H18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1M11 4h-1a2 2 0 0 0-2 2v5.5"/><rect x="11" y="2.5" width="6" height="3" rx="1"/><path d="M11.2 9.2l1.2 1.2 2.4-2.4M16 9h1.5M13 14.2l1.2 1.2 2.4-2.4"/><path d="M3 13.5l3.5-1.5 3.5 1.5v5.5L6.5 20.5 3 19z"/><path d="M3 13.5l3.5 1.5 3.5-1.5M6.5 15v5.5"/></svg>Inventar</button><button data-n="add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Erfassen</button></nav>
 </div>
 <script>
 const IC={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'},ic=k=>`<svg class="ii" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -151,7 +184,7 @@ const days=d=>Math.round((new Date(d+"T00:00")-new Date(today()+"T00:00"))/864e5
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"],TRACK={dhl:n=>"https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode="+n,
 hermes:n=>"https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation#"+n,dpd:n=>"https://tracking.dpd.de/status/de_DE/parcel/"+n,
 gls:n=>"https://gls-group.com/DE/de/paketverfolgung?match="+n,ups:n=>"https://www.ups.com/track?loc=de_DE&tracknum="+n,amazon:()=>"https://www.amazon.de/gp/css/order-history"};
-let pin="",data=null,view="home";try{pin=localStorage.getItem("pin")||""}catch(e){}
+let pin="",data=null,view="pf";try{pin=localStorage.getItem("pin")||""}catch(e){}
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)};
 const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Kopiert")).catch(()=>{const i=document.createElement("textarea");i.value=t;document.body.append(i);i.select();document.execCommand("copy");i.remove();toast("Kopiert")})};
 function theme(d){const r=document.documentElement,c=d.colors||[];["--a1","--a2","--a3"].forEach((k,i)=>c[i]&&r.style.setProperty(k,c[i]));
@@ -175,7 +208,7 @@ scan:()=>CLOUD?gs("api_scan").then(d=>d&&!d.error?{errors:d.scanErrors||[]}:{err
 buy:item=>CLOUD?gs("api_buy",item).then(x=>x===true?200:0):post("/eingang",item),
 photo:(name,img)=>CLOUD?gs("api_photo",name,img).then(x=>x===true?200:0):post("/foto",{artikel:name,data:img})};
 /* ohne Verbindung beim Start: Karte mit ↻ statt leerer Seite (Home-Bildschirm-App hat keine Browserleiste) */
-function offline(t){if(!$("app").hidden){toast(t);return}if(!CLOUD){$("gate").hidden=false;$("gmsg").textContent=t;return}$("offMsg").textContent=t;$("off").hidden=false;clearTimeout(offline.t);offline.t=setTimeout(load,15e3)}
+function offline(t){if(!$("app").hidden){if(view!=="pf")toast(t);return}if(!CLOUD){$("gate").hidden=false;$("gmsg").textContent=t;return}$("offMsg").textContent=t;$("off").hidden=false;clearTimeout(offline.t);offline.t=setTimeout(load,15e3)}
 async function load(){const r=await API.data();
 if(r.status===403){$("app").hidden=true;$("gate").hidden=false;return false}
 if(r.status!==200||!r.data){offline(r.error==="Schlüssel falsch"?"Link ungültig: in Baki AIO den Handy-Link neu kopieren":OFF);return false}
@@ -216,7 +249,7 @@ $("pcList").innerHTML=data.inbound.map(pcRow).join("")||`<div class="empty">Nich
 $("names").innerHTML=s.map(g=>"<option>"+esc(g.name)+"</option>").join("")}
 function renderInv(){const q=$("invQ").value.trim().toLowerCase(),l=data?data.stock.filter(g=>!q||g.name.toLowerCase().includes(q)):[];
 $("invList").innerHTML=l.map(invRow).join("")||`<div class="empty">${q?"Nichts gefunden":"Inventar ist leer"}</div>`}
-function show(v){view=v;if(v==="pf")pfLoad();document.querySelectorAll("main section").forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===v));scrollTo(0,0)}
+function show(v){if(view==="pf"&&v!=="pf")pfLayers.length&&pfCloseAll();view=v;document.body.classList.toggle("pfmode",v==="pf");if(v==="pf")pfLoad();document.querySelectorAll("main section").forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===v));scrollTo(0,0)}
 function addMode(m){document.querySelectorAll("#addSeg button").forEach(b=>b.classList.toggle("on",b.dataset.a===m));$("f").hidden=m!=="buy";$("pf").hidden=m!=="photo";$("msg").textContent=""}
 /* Postfach (Wunsch des Nutzers 20.11.2026, prüft Mails sehr oft am Handy): direkt vom Cloudflare-Programm, nicht über PC
    oder Google. Adresse und Schlüssel kommen mit dem Handy-Link (#…&m=…&mk=…) und bleiben nur auf diesem Handy. */
@@ -224,7 +257,6 @@ const PF=(()=>{const h=new URLSearchParams(location.hash.slice(1));let m=h.get("
 try{if(m&&k)localStorage.setItem("baki-pf",JSON.stringify({m,k}));else({m,k}=JSON.parse(localStorage.getItem("baki-pf")||"{}"))}catch(e){}
 return /^https:\/\/[\w.-]+\.workers\.dev$/.test(m||"")&&k?{m,k}:null})();
 const pfApi=b=>fetch(PF.m,{method:"POST",body:JSON.stringify({k:PF.k,...b})}).then(r=>r.json()).catch(()=>({error:"Keine Verbindung zum Postfach"}));
-let pfItems=[],pfSeen=new Set(),pfT=0,pfCat="";try{pfSeen=new Set(JSON.parse(localStorage.getItem("baki-pf-seen")||"[]"))}catch(e){}
 const pfWords=s=>String(s||"").replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=(?:\s+(?==\?))?/gi,(all,cs,e,t)=>{try{const b=e.toUpperCase()==="B"?atob(t):t.replace(/_/g," ").replace(/=([0-9A-F]{2})/gi,(x,h)=>String.fromCharCode(parseInt(h,16)));
 return new TextDecoder(cs).decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}catch(x){return all}});
 function pfMime(raw){   /* Mail zerlegen: Teile, Base64/Quoted-Printable, Zeichensatz; HTML bevorzugt, Anhänge nicht */
@@ -238,23 +270,121 @@ if(/attachment/i.test(H["content-disposition"]||""))return;const enc=(H["content
 if(/^text\/html/i.test(ct)&&!out.html)out.html=t;else if(/^text\/plain/i.test(ct)&&!out.text)out.text=t};
 walk(raw);const H=head(cut(raw)[0]);out.subject=pfWords(H.subject);out.from=pfWords(H.from);return out}
 const pfTime=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})};
+/* Postfach wie ein richtiges Postfach (Wunsch des Nutzers 07.12.2026): gelesen und Ordner stehen bei Cloudflare (gleich
+   am PC), Ordner im Menü, gedrückt halten wählt aus, Wischen links in den Müll (Rückgängig), rechts gelesen/ungelesen */
+let pfItems=[],pfT=0,pfFolder="",pfFolders=[],pfSel=new Set(),pfOpen=null,pfBusy=0,pfUnread=0,pfLayers=[],pfHist=true;
+const PF_IC={bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',read:'<path d="M3 9l9-6 9 6v10H3z"/><path d="M3 9l9 6 9-6"/>',
+unread:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><circle cx="19" cy="6" r="3" fill="currentColor"/>',ok:'<path d="M5 12l5 5 9-10"/>',
+inbox:'<path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',dot:'<circle cx="12" cy="12" r="4"/>',spam:'<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v5M12 16h.01"/>',
+fold:'<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',back:'<path d="M9 14l-5-5 5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'};
+const pfIc=k=>`<svg class="ii" viewBox="0 0 24 24" aria-hidden="true">${PF_IC[k]}</svg>`;
+const pfName=f=>({"":"Posteingang","*":"Ungelesen","~spam":"Spam","@muell":"Müll"})[f]??f;
+const pfFrom=x=>pfWords(x.sender).replace(/\s*<[^>]*>$/,"").replace(/^"|"$/g,"").trim()||pfWords(x.sender);
+const PF_AV=["#8a1c1c","#5b2433","#3d3a44","#244257","#4d3b22","#2e4a37","#5a2a5c","#6b3a1e"];
+const pfAv=x=>{const n=pfFrom(x),h=[...n].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);return `<div class="av" style="background:${PF_AV[Math.abs(h)%PF_AV.length]}">${esc((n.match(/[\p{L}\p{N}]/u)||["?"])[0].toUpperCase())}</div>`};
+/* Ebenen (Mail, Auswahl, Menü, Blatt) im Verlauf: die Zurück-Taste/-Geste schließt die oberste statt die App zu verlassen */
+function pfPush(name,close){pfLayers.push({name,close});try{history.pushState({pf:pfLayers.length},"")}catch(e){pfHist=false}}
+function pfPop(name){return new Promise(ok=>{const top=pfLayers[pfLayers.length-1];if(!top||top.name!==name)return ok();top.after=ok;
+if(!pfHist){pfLayers.pop();top.close();return ok()}history.back();
+setTimeout(()=>{const i=pfLayers.indexOf(top);if(i>=0){pfLayers.splice(i,1);top.close()}ok()},500)})}   /* falls der Verlauf nicht antwortet */
+function pfCloseAll(){while(pfLayers.length)pfLayers.pop().close();}
+addEventListener("popstate",()=>{const l=pfLayers.pop();if(l){l.close();l.after&&l.after()}});
+function pfSnack(t,undo){document.querySelectorAll(".toast").forEach(d=>d.remove());const d=document.createElement("div");d.className="toast"+(undo?" act":"");d.setAttribute("role","status");d.textContent=t;
+if(undo){const b=document.createElement("button");b.textContent="Rückgängig";b.onclick=()=>{d.remove();undo()};d.append(b)}document.body.append(d);setTimeout(()=>d.remove(),undo?5000:2200)}
+const pfCache=()=>{try{localStorage.setItem("baki-pf-list",JSON.stringify({folder:pfFolder,items:pfItems.slice(0,80),folders:pfFolders}))}catch(e){}};
+function pfRender(){
+const q=$("pfQ").value.trim();$("pfTitle").textContent=q?"Suche":pfName(pfFolder);
+const un=pfItems.filter(x=>!x.seen).length;if(pfFolder===""&&!q){pfUnread=un;$("navPf").classList.toggle("dot",un>0)}
+$("pfSub").textContent=pfItems.length?(un?un+" ungelesen":"alles gelesen"):"";
+$("pfList").innerHTML=pfItems.map((x,i)=>`<div class="mrow${x.seen?"":" unread"}${pfSel.has(x.id)?" on":""}" data-pf="${i}"><div class="mbg"><span class="l">${pfIc(x.seen?"unread":"read")}</span><span class="r">${pfIc(pfFolder==="@muell"?"back":"bin")}</span></div>
+<div class="mfg">${pfSel.has(x.id)?`<div class="av">${pfIc("ok")}</div>`:pfAv(x)}<div class="mt"><div class="f"><b>${esc(pfFrom(x))}</b><time>${pfTime(x.t)}</time></div><div class="s">${esc(pfWords(x.subject)||"(ohne Betreff)")}</div><div class="t">an ${esc(x.rcpt)}${q&&x.folder?" · "+esc(pfName(x.folder)):""}</div></div></div></div>`).join("")
+||`<div class="empty" style="margin:0 16px">${q?"Nichts gefunden.":pfFolder==="@muell"?"Müll ist leer.":"Keine Mail."}</div>`;
+$("pfSelN").textContent=pfSel.size;$("pfSelSeen").innerHTML=pfIc(pfItems.some(x=>pfSel.has(x.id)&&!x.seen)?"read":"unread");}
 async function pfLoad(){
-if(!PF){$("pfList").innerHTML='<div class="empty">Postfach am PC einrichten (Postfach → ⚙), dann den Handy-Link neu öffnen.</div>';return}
-const r=await pfApi({q:$("pfQ").value.trim(),cat:pfCat});if(r.error){if(view==="pf")$("pfList").innerHTML=`<div class="empty">${esc(r.error)}</div>`;return}
-pfItems=r.items||[];if(!pfCat)$("navPf").classList.toggle("dot",pfItems.some(x=>!pfSeen.has(x.id)));
-$("pfList").innerHTML=pfItems.map((x,i)=>`<div class="row nopic ${pfSeen.has(x.id)?"read":"unread"}" data-pf="${i}"><div><b>${esc(pfWords(x.subject)||"(ohne Betreff)")}</b><small>${esc(pfWords(x.sender).replace(/\s*<[^>]*>$/,"").replace(/^"|"$/g,""))} → ${esc(x.rcpt)}</small></div><small>${pfTime(x.t)}</small></div>`).join("")
-||`<div class="empty">${$("pfQ").value.trim()?"Nichts gefunden.":"Noch keine Mail."}</div>`}
-$("pfQ").oninput=()=>{clearTimeout(pfT);pfT=setTimeout(pfLoad,300)};
-$("pfSeg").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;pfCat=b.dataset.c;$("pfSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pfLoad()};
-$("pfList").onclick=async e=>{const el=e.target.closest("[data-pf]"),x=pfItems[+el?.dataset.pf];if(!x)return;
-const r=await pfApi({id:x.id});if(r.error)return alert(r.error);const m=pfMime(r.raw||"");
-pfSeen.add(x.id);try{localStorage.setItem("baki-pf-seen",JSON.stringify([...pfSeen].slice(-3000)))}catch(err){}el.classList.replace("unread","read");
-$("pfS").textContent=m.subject||pfWords(x.subject)||"(ohne Betreff)";$("pfM").textContent=`${m.from||pfWords(x.sender)} → ${x.rcpt} · ${new Date(x.t).toLocaleString("de-DE")}`;
+if(!PF){$("pfList").innerHTML='<div class="empty" style="margin:0 16px">Postfach am PC einrichten (Postfach → ⚙), dann den Handy-Link neu öffnen.</div>';return}
+if(pfBusy||pfSel.size)return;pfBusy=1;const f=pfFolder,q=$("pfQ").value.trim();
+const r=await pfApi({q,folder:f});pfBusy=0;if(f!==pfFolder||q!==$("pfQ").value.trim())return pfLoad();
+if(r.error){if(view==="pf"&&!pfItems.length)$("pfList").innerHTML=`<div class="empty" style="margin:0 16px">${esc(r.error)}</div>`;return}
+if(pfSel.size)return;pfItems=r.items||[];if(r.folders)pfFolders=r.folders;
+for(const x of pfItems)if(x.seen==null)x.seen=pfOld.has(x.id)?1:0;   /* Cloudflare-Programm noch vom alten Stand */
+pfMigrate();pfRender();if(!q)pfCache()}
+/* früher stand „gelesen“ nur auf dem Handy: einmal zu Cloudflare übertragen, damit es auch am PC gilt */
+let pfOld=new Set();try{pfOld=new Set(JSON.parse(localStorage.getItem("baki-pf-seen")||"[]"))}catch(e){}
+function pfMigrate(){if(!pfOld.size||!pfItems.some(x=>"folder" in x))return;const ids=pfItems.filter(x=>!x.seen&&pfOld.has(x.id)).map(x=>x.id);
+pfOld=new Set();try{localStorage.removeItem("baki-pf-seen")}catch(e){}if(ids.length){for(const x of pfItems)if(ids.includes(x.id))x.seen=1;pfApi({op:"set",ids,seen:1})}}
+async function pfSet(ids,ch,label){   /* gelesen/Ordner setzen: sofort in der Liste, dann bei Cloudflare; Ordner mit Rückgängig */
+if(!ids.length)return;const was=pfItems.filter(x=>ids.includes(x.id)).map(x=>({id:x.id,folder:x.folder??"",seen:x.seen,x}));
+if("seen" in ch)for(const w of was)w.x.seen=ch.seen;
+if("folder" in ch&&!$("pfQ").value.trim()){const stay=ch.folder===pfFolder||(pfFolder==="*"&&ch.folder==="");pfItems=pfItems.filter(x=>!ids.includes(x.id)||stay)}
+for(const w of was)if("folder" in ch)w.x.folder=ch.folder;
+pfRender();const r=await pfApi({op:"set",ids,...ch});
+if(r.error){pfSnack(r.error);pfLoad();return}
+if("folder" in ch&&label)pfSnack(label,async()=>{const by={};for(const w of was)(by[w.folder]??=[]).push(w.id);
+for(const [f,l] of Object.entries(by))await pfApi({op:"set",ids:l,folder:f});pfSnack("Rückgängig gemacht");pfLoad()});
+if(!$("pfQ").value.trim())pfCache()}
+const pfN=n=>n+" Mail"+(n===1?"":"s");
+const pfTrash=ids=>pfFolder==="@muell"?pfSet(ids,{folder:""},pfN(ids.length)+" wiederhergestellt"):pfSet(ids,{folder:"@muell"},pfN(ids.length)+" in den Müll");
+/* Menü links mit allen Ordnern */
+function pfDrawer(){const own=pfFolders.map(f=>[f,"fold"]);
+$("drawerL").innerHTML=[["","inbox"],["*","dot"],["~spam","spam"],["@muell","bin"]].concat(own.length?[null]:[],own).map(e=>e?`<button data-f="${esc(e[0])}" class="${e[0]===pfFolder?"on":""}">${pfIc(e[1])}<span>${esc(pfName(e[0]))}</span>${e[0]===""&&pfUnread?`<small>${pfUnread}</small>`:""}</button>`:"<hr>").join("");
+$("drawer").classList.add("show");$("scrim").classList.add("show");pfPush("drawer",()=>{$("drawer").classList.remove("show");$("scrim").classList.remove("show")})}
+$("pfMenu").onclick=pfDrawer;
+$("drawerL").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;pfFolder=b.dataset.f;$("pfQ").value="";pfItems=[];pfRender();pfPop("drawer");scrollTo(0,0);pfLoad()};
+$("scrim").onclick=()=>{const t=pfLayers[pfLayers.length-1];if(t)pfPop(t.name)};
+/* Blatt „Verschieben nach“ */
+function pfMoveSheet(ids,done){const here=pfFolder==="*"?"":pfFolder,opts=["",...pfFolders,"~spam","@muell"].filter(f=>f!==here);
+$("sheetL").innerHTML=opts.map(f=>`<button data-f="${esc(f)}">${pfIc(f===""?"inbox":f==="~spam"?"spam":f==="@muell"?"bin":"fold")}<span>${esc(pfName(f))}</span></button>`).join("");
+$("sheet").classList.add("show");$("scrim").classList.add("show");
+$("sheetL").onclick=async e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=b.dataset.f;await pfPop("sheet");if(done)await done();
+pfSet(ids,{folder:f},pfN(ids.length)+(f==="@muell"?" in den Müll":` nach „${pfName(f)}“`))};
+pfPush("sheet",()=>{$("sheet").classList.remove("show");$("scrim").classList.remove("show")})}
+/* Auswahl: gedrückt halten startet sie, Tippen wählt weitere, Leiste oben mit Aktionen */
+function pfSelUpd(){const on=pfSel.size>0;$("pfSelBar").hidden=!on;$("pfBar").hidden=on;
+if(on&&!pfLayers.some(l=>l.name==="sel"))pfPush("sel",()=>{pfSel.clear();pfSelUpd();pfRender()});
+if(!on&&pfLayers.some(l=>l.name==="sel"))pfPop("sel");pfRender()}
+function pfPick(x){pfSel.has(x.id)?pfSel.delete(x.id):pfSel.add(x.id);pfSelUpd()}
+const pfSelIds=()=>[...pfSel];
+const pfSelEnd=()=>{pfSel.clear();$("pfSelBar").hidden=true;$("pfBar").hidden=false;return pfPop("sel")};
+$("pfSelX").onclick=pfSelEnd;
+$("pfSelAll").onclick=()=>{const all=pfItems.every(x=>pfSel.has(x.id));pfItems.forEach(x=>all?pfSel.delete(x.id):pfSel.add(x.id));pfSelUpd()};
+$("pfSelSeen").onclick=async()=>{const ids=pfSelIds(),un=pfItems.some(x=>ids.includes(x.id)&&!x.seen);await pfSelEnd();pfSet(ids,{seen:un?1:0})};
+$("pfSelDel").onclick=async()=>{const ids=pfSelIds();await pfSelEnd();pfTrash(ids)};
+$("pfSelMove").onclick=()=>{const ids=pfSelIds();pfMoveSheet(ids,pfSelEnd)};
+/* Gesten je Zeile: Wischen (waagerecht, ab einem Drittel der Breite), gedrückt halten (0,45 s), Tippen öffnet */
+let pfG=null,pfNoTap=0;
+$("pfList").addEventListener("contextmenu",e=>{if(e.target.closest(".mrow"))e.preventDefault()});
+$("pfList").addEventListener("pointerdown",e=>{const row=e.target.closest(".mrow");if(!row||e.button>0)return;
+pfG={row,fg:row.querySelector(".mfg"),x0:e.clientX,y0:e.clientY,dx:0,id:e.pointerId,swipe:false,moved:false,
+t:setTimeout(()=>{const g=pfG;if(g&&!g.moved){g.long=true;navigator.vibrate&&navigator.vibrate(12);const x=pfItems[+row.dataset.pf];if(x)pfPick(x)}},450)}});
+$("pfList").addEventListener("pointermove",e=>{const g=pfG;if(!g||g.long||e.pointerId!==g.id)return;const dx=e.clientX-g.x0,dy=e.clientY-g.y0;
+if(!g.swipe){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;g.moved=true;clearTimeout(g.t);
+if(pfSel.size||Math.abs(dx)<Math.abs(dy)*1.4){pfG=null;return}g.swipe=true;g.row.classList.add("drag");try{g.row.setPointerCapture(e.pointerId)}catch(err){}}
+g.dx=dx;g.fg.style.transform=`translateX(${dx}px)`;g.row.classList.toggle("sl",dx<0);g.row.classList.toggle("sr",dx>0);g.row.classList.toggle("arm",Math.abs(dx)>g.row.offsetWidth/3)});
+const pfGEnd=e=>{const g=pfG;if(!g||(e&&e.pointerId!==g.id))return;pfG=null;clearTimeout(g.t);if(g.long)pfNoTap=Date.now();if(!g.swipe)return;pfNoTap=Date.now();
+const x=pfItems[+g.row.dataset.pf],w=g.row.offsetWidth;g.row.classList.remove("drag");
+if(e&&e.type==="pointerup"&&x&&Math.abs(g.dx)>w/3){g.fg.style.transform=`translateX(${g.dx<0?-w:w}px)`;
+setTimeout(()=>{if(g.dx<0)pfTrash([x.id]);else{pfSet([x.id],{seen:x.seen?0:1});g.fg.style.transform=""}},180)}
+else{g.fg.style.transform="";setTimeout(()=>g.row.classList.remove("sl","sr","arm"),220)}};
+$("pfList").addEventListener("pointerup",pfGEnd);$("pfList").addEventListener("pointercancel",pfGEnd);
+$("pfList").onclick=e=>{if(Date.now()-pfNoTap<400)return;const el=e.target.closest("[data-pf]"),x=pfItems[+el?.dataset.pf];if(!x)return;
+if(pfSel.size)return pfPick(x);pfShow(x)};
+async function pfShow(x){const r=await pfApi({id:x.id});if(r.error){pfSnack(r.error);return}const m=pfMime(r.raw||"");
+pfOpen=x;if(!x.seen){x.seen=1;pfRender()}
+$("pfS").textContent=m.subject||pfWords(x.subject)||"(ohne Betreff)";$("pfM").textContent=`${m.from||pfWords(x.sender)}\nan ${x.rcpt} · ${new Date(x.t).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`;
+$("pfM").style.whiteSpace="pre-line";$("pfVDel").setAttribute("aria-label",pfFolder==="@muell"?"Wiederherstellen":"Löschen");$("pfVDel").innerHTML=pfIc(pfFolder==="@muell"?"back":"bin");
 $("pfF").srcdoc=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; style-src 'unsafe-inline' https:; font-src https: data:"><base target="_blank">`
-+(m.html||`<pre style="white-space:pre-wrap;font:15px/1.5 system-ui;margin:14px">${esc(m.text||"")}</pre>`);$("pfView").hidden=false};
-$("pfBack").onclick=()=>{$("pfView").hidden=true;$("pfF").srcdoc="";pfLoad()};
-setInterval(()=>{if(!document.hidden&&$("pfView").hidden&&PF)pfLoad()},15e3);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PF)pfLoad()});if(PF)pfLoad();
++(m.html||`<pre style="white-space:pre-wrap;font:15px/1.5 system-ui;margin:14px">${esc(m.text||"")}</pre>`);$("pfView").hidden=false;
+pfPush("mail",()=>{$("pfView").hidden=true;$("pfF").srcdoc="";pfOpen=null})}
+$("pfBack").onclick=()=>pfPop("mail");
+$("pfVDel").onclick=async()=>{const x=pfOpen;if(!x)return;await pfPop("mail");pfTrash([x.id])};
+$("pfVUnread").onclick=async()=>{const x=pfOpen;if(!x)return;await pfPop("mail");pfSet([x.id],{seen:0})};
+$("pfVMove").onclick=()=>{const x=pfOpen;if(!x)return;pfMoveSheet([x.id],()=>pfPop("mail"))};
+$("pfQ").oninput=()=>{clearTimeout(pfT);pfT=setTimeout(pfLoad,300)};
+$("pfQ").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+setInterval(()=>{if(!document.hidden&&view==="pf"&&$("pfView").hidden&&!pfSel.size&&!pfG&&PF)pfLoad()},15e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PF)pfLoad()});
+try{const c=JSON.parse(localStorage.getItem("baki-pf-list")||"null");if(c&&PF&&!c.folder){pfItems=c.items||[];pfFolders=c.folders||[];pfRender()}}catch(e){}   /* sofort der letzte Stand */
+if(PF)pfLoad();
 $("nav").onclick=e=>{const b=e.target.closest("[data-n]");if(b)show(b.dataset.n)};$("addSeg").onclick=e=>{const b=e.target.closest("[data-a]");if(b)addMode(b.dataset.a)};
 document.addEventListener("click",e=>{const ig=e.target.closest("[data-invg]");if(ig){const l=invGroups().find(g=>(g[0].asin||g[0].title)===ig.dataset.invg)||[],x=l[0]||{};
 $("invT").textContent=x.title||"";$("invM").textContent=`${l.length} Einladung${l.length===1?"":"en"}${x.price?" · "+money(x.price):""}`;
@@ -271,9 +401,9 @@ b.disabled=false;b.innerHTML=ic("search")+" Gmail nach Einladungen durchsuchen";
 m.hidden=false;m.textContent=r&&!r.error?(r.errors&&r.errors.length?"Fehler: "+r.errors.join(", ")+" · ":"")+"✓ "+data.invites.length+" aktive Einladung"+(data.invites.length===1?"":"en"):OFF+(r&&r.error?" ("+r.error+")":"")};   /* Fehler des Skripts (z. B. Googles Zeitgrenze) zeigen */$("reload").onclick=()=>{$("reload").classList.add("spin");load().then(ok=>ok&&toast("Aktuell")).finally(()=>$("reload").classList.remove("spin"))};
 /* Ziehen zum Aktualisieren (Design 04.12.2026): ganz oben nach unten ziehen holt den neuen Stand */
 (()=>{let y0=null,dy=0;const p=$("ptr"),reset=()=>{p.classList.remove("show","go");p.style.transform=""};
-addEventListener("touchstart",e=>{y0=scrollY<=0&&!$("app").hidden&&$("pfView").hidden&&$("invView").hidden?e.touches[0].clientY:null;dy=0},{passive:true});
+addEventListener("touchstart",e=>{y0=scrollY<=0&&!$("app").hidden&&$("pfView").hidden&&$("invView").hidden&&!pfLayers.length&&!pfG?e.touches[0].clientY:null;dy=0},{passive:true});
 addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(!dy)return;p.classList.add("show");p.style.transform=`translateY(${Math.min(dy,120)*.5-30}px) rotate(${dy*2}deg)`},{passive:true});
-addEventListener("touchend",()=>{if(y0==null)return;y0=null;if(dy>90){p.classList.add("go");load().then(ok=>ok&&toast("Aktuell")).finally(reset)}else reset()})})();$("retry").onclick=()=>{$("offMsg").textContent="…";load()};
+addEventListener("touchend",()=>{if(y0==null)return;y0=null;if(dy>90){p.classList.add("go");(view==="pf"?pfLoad().then(()=>{load()}):load().then(ok=>ok&&toast("Aktuell"))).finally(reset)}else reset()})})();$("retry").onclick=()=>{$("offMsg").textContent="…";load()};
 $("gok").onclick=async()=>{pin=$("gpin").value.trim();if(await load()){try{localStorage.setItem("pin",pin)}catch(e){}}else $("gmsg").textContent="PIN falsch oder Baki AIO aus"};
 $("gpin").addEventListener("keydown",e=>{if(e.key==="Enter")$("gok").click()});
 $("d").value=today();
@@ -298,6 +428,7 @@ const st=await API.photo($("pa").value.trim(),shots[0]);
 if(st!==200){m.className="neg";m.textContent=st===403?"PIN falsch":OFF;btn.disabled=false;return}
 shots.shift();n++;$("pt").innerHTML=shots.map(s=>'<img src="'+s+'" alt="">').join("")}   /* gesendete gleich raus: kein Doppeltes beim erneuten Senden */
 btn.disabled=false;m.className="pos";m.textContent="✓ "+n+" Foto"+(n>1?"s":"")+" für "+$("pa").value+" (am PC: Inventar → In-hand)";load()};
+if(PF){document.body.classList.add("pfmode");if(pin||CLOUD)$("app").hidden=false}else show("home");   /* Postfach zuerst (Wunsch des Nutzers 07.12.2026), auch ohne PC; ohne Postfach wie bisher Start */
 if(pin||CLOUD)load().then(ok=>{if(!ok&&$("app").hidden&&!CLOUD)$("gate").hidden=false});else $("gate").hidden=false;
 setInterval(()=>{if(!document.hidden&&(pin||CLOUD)&&!$("app").hidden)load()},60e3);
 /* zurück in die App (Home-Bildschirm): gleich den neuen Stand holen */
