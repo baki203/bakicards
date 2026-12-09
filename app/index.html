@@ -4,7 +4,8 @@
 <!-- Baki AIO auf dem Handy (resell.py liefert sie im WLAN aus, Port 8795, mit PIN): Übersicht, Releases, Pakete, Inventar,
      Einkauf und In-hand-Fotos; Farben wie das gewählte Design der exe (Wunsch des Nutzers 19.11.2026) -->
 <title>Baki AIO · Handy</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans:wght@400;600;700&display=swap"><style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>/* Schrift nicht blockierend (09.12.2026): als <link> hielt sie jedes Skript an, bis Google antwortete; die Liste kam erst danach */
+document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans:wght@400;600;700&display=swap"}))</script><style>
 /* Design „Klinge“ (04.12.2026) wie am PC, nach den Vorlagen des Nutzers: sehr dunkler Grund, Titel und Zahlen fett und
    kursiv (Titillium Web), Text ruhig; Schrägstrich vor jedem Abschnitt, aktive Umschalter als helles Parallelogramm,
    Knöpfe als Parallelogramme, Felder als dunkle Zellen mit abgeschrägter Ecke, Zeilen als Bänder ohne Rand.
@@ -307,7 +308,7 @@ const r=await pfApi({q,folder:f});pfBusy=0;if(f!==pfFolder||q!==$("pfQ").value.t
 if(r.error){if(view==="pf"&&!pfItems.length)$("pfList").innerHTML=`<div class="empty" style="margin:0 16px">${esc(r.error)}</div>`;return}
 if(pfSel.size)return;pfItems=r.items||[];if(r.folders)pfFolders=r.folders;
 for(const x of pfItems)if(x.seen==null)x.seen=pfOld.has(x.id)?1:0;   /* Cloudflare-Programm noch vom alten Stand */
-pfMigrate();pfRender();if(!q)pfCache()}
+pfMigrate();pfRender();if(!q)pfCache();pfPrefetch()}
 /* früher stand „gelesen“ nur auf dem Handy: einmal zu Cloudflare übertragen, damit es auch am PC gilt */
 let pfOld=new Set();try{pfOld=new Set(JSON.parse(localStorage.getItem("baki-pf-seen")||"[]"))}catch(e){}
 function pfMigrate(){if(!pfOld.size||!pfItems.some(x=>"folder" in x))return;const ids=pfItems.filter(x=>!x.seen&&pfOld.has(x.id)).map(x=>x.id);
@@ -368,7 +369,12 @@ else{g.fg.style.transform="";setTimeout(()=>g.row.classList.remove("sl","sr","ar
 $("pfList").addEventListener("pointerup",pfGEnd);$("pfList").addEventListener("pointercancel",pfGEnd);
 $("pfList").onclick=e=>{if(Date.now()-pfNoTap<400)return;const el=e.target.closest("[data-pf]"),x=pfItems[+el?.dataset.pf];if(!x)return;
 if(pfSel.size)return pfPick(x);pfShow(x)};
-async function pfShow(x){const r=await pfApi({id:x.id});if(r.error){pfSnack(r.error);return}const m=pfMime(r.raw||"");
+/* Mailtext im Speicher (09.12.2026): die obersten Mails im Leerlauf vorgeladen („peek“ lässt sie ungelesen), Öffnen ohne Warten */
+const pfRaw=new Map();
+function pfPrefetch(){clearTimeout(pfPrefetch.t);pfPrefetch.t=setTimeout(()=>{if(view!=="pf"||document.hidden)return;
+for(const x of pfItems.slice(0,6))if(!pfRaw.has(x.id))pfApi({id:x.id,peek:true}).then(r=>{if(!r.error&&r.raw!=null)pfKeep(x.id,r)})},1500)}
+const pfKeep=(id,r)=>{pfRaw.set(id,r);if(pfRaw.size>12)pfRaw.delete(pfRaw.keys().next().value)};
+async function pfShow(x){let r=pfRaw.get(x.id);if(r){if(!x.seen)pfApi({op:"set",ids:[x.id],seen:1})}else{r=await pfApi({id:x.id});if(r.error){pfSnack(r.error);return}pfKeep(x.id,r)}const m=pfMime(r.raw||"");
 pfOpen=x;if(!x.seen){x.seen=1;pfRender()}
 $("pfS").textContent=m.subject||pfWords(x.subject)||"(ohne Betreff)";$("pfM").textContent=`${m.from||pfWords(x.sender)}\nan ${x.rcpt} · ${new Date(x.t).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`;
 $("pfM").style.whiteSpace="pre-line";$("pfVDel").setAttribute("aria-label",pfFolder==="@muell"?"Wiederherstellen":"Löschen");$("pfVDel").innerHTML=pfIc(pfFolder==="@muell"?"back":"bin");
