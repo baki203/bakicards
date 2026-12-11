@@ -302,8 +302,12 @@ walk(raw);const H=head(cut(raw)[0]);out.subject=pfWords(H.subject);out.from=pfWo
 const PF_KEY=id=>{const m=/^(m\d{8}):(\d+)$/.exec(String(id));return m?[m[1],+m[2]]:["",0]};
 const pfCmp=(a,b)=>{const x=PF_KEY(a),y=PF_KEY(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]};   /* <0: a ist älter als b (Liste: neueste zuerst) */
 const PF_FREE=new Set(["gmail.com","googlemail.com","icloud.com","me.com","mac.com","outlook.com","hotmail.com","live.com","web.de","gmx.de","gmx.net","yahoo.com","yahoo.de","t-online.de","freenet.de","posteo.de","duck.com","privaterelay.appleid.com","proton.me","protonmail.com"]);
-const PF_BRAND={amazon:"amazon.de",dhl:"dhl.de",ebay:"ebay.de",paypal:"paypal.com",vinted:"vinted.de",kleinanzeigen:"kleinanzeigen.de",otto:"otto.de",zalando:"zalando.de",mediamarkt:"mediamarkt.de",saturn:"saturn.de",google:"google.com",apple:"apple.com",hermes:"myhermes.de",dpd:"dpd.de",gls:"gls-pakete.de",ups:"ups.com"};
-function pfDomain(s){   /* Hauptdomain des Absenders für das Symbol: „Shop <a@mail.amazon.de>“ → amazon.de; Apples „verbergen“-Adressen a_at_b_de_xxxx@icloud.com → b.de */
+const PF_BRAND={topps:"topps.com",pokemon:"pokemon.com",playstation:"playstation.com",nintendo:"nintendo.com",cardmarket:"cardmarket.com",amazon:"amazon.de",dhl:"dhl.de",ebay:"ebay.de",paypal:"paypal.com",vinted:"vinted.de",kleinanzeigen:"kleinanzeigen.de",otto:"otto.de",zalando:"zalando.de",mediamarkt:"mediamarkt.de",saturn:"saturn.de",google:"google.com",apple:"apple.com",hermes:"myhermes.de",dpd:"dpd.de",gls:"gls-pakete.de",ups:"ups.com"};
+function pfByName(s){   /* bekannte Marke im Anzeigenamen (Media Markt, Topps …): gewinnt vor iCloud „verbergen“ und fremden Versanddiensten */
+const nm=String(s||"").replace(/<[^<>]*>\s*$/,"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!nm)return "";
+const k=Object.keys(PF_BRAND).find(k=>k.length>=5?nm.includes(k):nm.startsWith(k));return k?PF_BRAND[k]:""}
+function pfDomain(s){const n=pfByName(s);return n||pfDomainOf(s)}
+function pfDomainOf(s){   /* Hauptdomain des Absenders für das Symbol: „Shop <a@mail.amazon.de>“ → amazon.de; Apples „verbergen“-Adressen a_at_b_de_xxxx@icloud.com → b.de */
 const m=/([^<>\s@"]+)@([^<>\s"]+?)>?\s*$/.exec(String(s||"").trim());if(!m)return "";
 let d=m[2].toLowerCase().replace(/\.+$/,"");const rel=/_at_(.+)_[a-z0-9]{6,12}$/.exec(m[1].toLowerCase());
 if(rel&&/(^|\.)(icloud\.com|me\.com|privaterelay\.appleid\.com)$/.test(d))d=rel[1].replace(/_/g,".");
