@@ -155,6 +155,7 @@ body.pfmode header{display:none}
 .pftop .back{width:52px;height:52px;background:var(--card2)}
 .pill4{display:flex;align-items:center;height:52px;padding:0 2px;border-radius:26px;background:var(--card2)}.pill4 .pb{width:52px;height:52px}
 #pfS{margin:8px 16px 16px;font:400 26px/1.3 var(--font);color:var(--text);overflow-wrap:anywhere}
+.gacc{display:inline-block;padding:0 6px;border-radius:6px;font-size:14px;background:color-mix(in srgb,var(--a1) 22%,transparent);color:var(--text)}
 #pfS .chip{display:inline-block;margin-left:10px;padding:0 8px;border-radius:6px;vertical-align:middle;font:500 14px/24px var(--font);background:color-mix(in srgb,var(--a1) 32%,transparent);color:#fff}
 .pfcard{margin:0 8px 16px;border-radius:24px;overflow:hidden;background:var(--card)}
 .pfwho{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:16px 16px 8px}
@@ -367,7 +368,8 @@ let pfItems=[],pfT=0,pfFolder="",pfFolders=[],pfSel=new Set(),pfOpen=null,pfBusy
 const PF_PAGE=50,PF_BUF=24;
 const PF_IC={menu:"M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z",back:"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",close:"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",bin:"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",unread:"M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z",read:"M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z",fold:"M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z",move:"M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 12v-3h-4v-2h4v-3l4 4-4 4z",all:"M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z",ok:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",inbox:"M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z",spam:"M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM12 17.3c-.72 0-1.3-.58-1.3-1.3 0-.72.58-1.3 1.3-1.3.72 0 1.3.58 1.3 1.3 0 .72-.58 1.3-1.3 1.3zm1-4.3h-2V7h2v6z",restore:"M19 4h-3.5l-1-1h-5l-1 1H5v2h14zM6 7v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zm8 7v4h-4v-4H8l4-4 4 4h-2z",more:"M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z",down:"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z",dot:"M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z",spin:"M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"};
 const pfIc=k=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${PF_IC[k]}"/></svg>`;
-const pfName=f=>({"":"Posteingang","*":"Ungelesen","~spam":"Spam","@muell":"Müll"})[f]??f;
+const pfName=f=>({"":"Posteingang","*":"Ungelesen","~spam":"Spam","@muell":"Müll","@gmail":"Gmail"})[f]??f;
+let pfGm=false;   /* liegen Gmail-Mails bei Cloudflare (Ordner „Gmail“, Konto-Chip)? */
 const pfNm=x=>x._n??=pfWords(x.sender).replace(/\s*<[^>]*>$/,"").replace(/^"|"$/g,"").trim()||pfWords(x.sender);
 const pfFrom=pfNm;
 const pfTime=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):d.getFullYear()===n.getFullYear()?d.toLocaleDateString("de-DE",{day:"numeric",month:"short"}):d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"})};
@@ -397,7 +399,7 @@ const pfCache=()=>{try{localStorage.setItem("baki-pf-list",JSON.stringify({folde
 /* Liste: nur die Zeilen um den sichtbaren Bereich stehen im DOM, der Rest ist Platz (Zeilen haben feste Höhe); so bleibt es
    bei Tausenden Mails genauso schnell */
 function pfRow(x,i,q){return `<div class="mrow${x.seen?"":" unread"}${pfSel.has(x.id)?" on":""}" data-pf="${i}"><div class="mbg"><span class="l">${pfIc(x.seen?"unread":"read")}</span><span class="r">${pfIc(pfFolder==="@muell"?"restore":"bin")}</span></div>
-<div class="mfg">${pfAvatar(x)}<div class="mt"><div class="f"><b>${esc(pfNm(x))}</b><time>${pfTime(x.t)}</time></div><div class="s">${esc(pfWords(x.subject)||"(ohne Betreff)")}</div><div class="t">an ${esc(x.rcpt)}${q&&x.folder?" · "+esc(pfName(x.folder)):""}</div></div></div></div>`}
+<div class="mfg">${pfAvatar(x)}<div class="mt"><div class="f"><b>${esc(pfNm(x))}</b><time>${pfTime(x.t)}</time></div><div class="s">${esc(pfWords(x.subject)||"(ohne Betreff)")}</div><div class="t">an ${esc(x.rcpt)}${x.acc?` <span class="gacc" title="Gmail · ${esc(x.acc)}">Gmail · ${esc(x.acc.split("@")[0].slice(0,12))}@…</span>`:""}${q&&x.folder?" · "+esc(pfName(x.folder)):""}</div></div></div></div>`}
 function pfPaint(force){const L=$("pfList"),n=pfItems.length,q=$("pfQ").value.trim();
 if(!n){L.style.paddingTop=L.style.paddingBottom="0";L.innerHTML=`<div class="empty" style="margin:0 16px">${PF?q?"Nichts gefunden.":pfFolder==="@muell"?"Müll ist leer.":"Keine Mail.":""}</div>`;pfR0=0;pfR1=-1;return}
 const top=L.getBoundingClientRect().top+scrollY,v0=Math.max(0,Math.floor((scrollY-top)/pfH)),v1=Math.min(n-1,Math.max(v0,Math.ceil((scrollY+innerHeight-top)/pfH)));
@@ -420,7 +422,7 @@ if(!PF){$("pfList").innerHTML='<div class="empty" style="margin:0 16px">Postfach
 if(pfBusy||pfSel.size)return;pfBusy=1;const f=pfFolder,q=$("pfQ").value.trim();
 const r=await pfApi({q,folder:f,n:PF_PAGE});pfBusy=0;if(f!==pfFolder||q!==$("pfQ").value.trim())return pfLoad();
 if(r.error){if(view==="pf"&&!pfItems.length)$("pfList").innerHTML=`<div class="empty" style="margin:0 16px">${esc(r.error)}</div>`;return}
-if(pfSel.size)return;if(r.folders)pfFolders=r.folders;
+if(pfSel.size)return;if(r.folders)pfFolders=r.folders;pfGm=!!r.gm;
 const first=r.items||[];pfDefaults(first);
 /* ohne „more“ ist es das alte Cloudflare-Programm (nur die ersten 80): dann kein Nachladen, die Seite bleibt benutzbar */
 const m=pfMergeFirst(pfItems,first,r.more,pfMore);pfItems=m.items;pfMore=m.more;
@@ -454,7 +456,7 @@ const pfN=n=>n+" Mail"+(n===1?"":"s");
 const pfTrash=ids=>pfFolder==="@muell"?pfSet(ids,{folder:""},pfN(ids.length)+" wiederhergestellt"):pfSet(ids,{folder:"@muell"},pfN(ids.length)+" in den Müll");
 /* Menü links mit allen Ordnern */
 function pfDrawer(){const own=pfFolders.map(f=>[f,"fold"]);
-$("drawerL").innerHTML=[["","inbox"],["*","unread"],["~spam","spam"],["@muell","bin"]].concat(own.length?[null]:[],own).map(e=>e?`<button data-f="${esc(e[0])}" class="${e[0]===pfFolder?"on":""}">${pfIc(e[1])}<span>${esc(pfName(e[0]))}</span>${e[0]===""&&pfUnread?`<small>${pfUnread}</small>`:""}</button>`:"<hr>").join("");
+$("drawerL").innerHTML=[["","inbox"],["*","unread"],["~spam","spam"]].concat(pfGm?[["@gmail","read"]]:[],[["@muell","bin"]]).concat(own.length?[null]:[],own).map(e=>e?`<button data-f="${esc(e[0])}" class="${e[0]===pfFolder?"on":""}">${pfIc(e[1])}<span>${esc(pfName(e[0]))}</span>${e[0]===""&&pfUnread?`<small>${pfUnread}</small>`:""}</button>`:"<hr>").join("");
 $("drawer").classList.add("show");$("scrim").classList.add("show");pfPush("drawer",()=>{$("drawer").classList.remove("show");$("scrim").classList.remove("show")})}
 $("pfMenu").onclick=pfDrawer;
 $("drawerL").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;pfFolder=b.dataset.f;$("pfQ").value="";pfGen++;pfMore=false;pfItems=[];pfRender();pfPop("drawer");scrollTo(0,0);pfLoad()};
